@@ -1,0 +1,12 @@
+llm:
+  base_url: https://api.deepseek.com
+  model: deepseek-chat
+  temperature: 0.0
+  timeout: 60
+  max_retries: 2
+
+agent:
+  max_attempts: 3        # 最大尝试次数（含首次），失败后把报错喂回模型自修复
+  timeout_seconds: 30    # 单次代码执行超时
+  max_output_chars: 4000 # 代码输出截断长度
+  max_sample_rows: 3     # 数据画像中每列展示的样例值数量

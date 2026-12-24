@@ -1,0 +1,126 @@
+{
+  "summary": {
+    "total": 10,
+    "execution_success_rate": 1.0,
+    "answer_accuracy": 1.0,
+    "first_attempt_success_rate": 1.0,
+    "repaired_count": 0,
+    "repair_success_rate": 0.0,
+    "avg_attempts": 1.0,
+    "avg_duration": 3.85,
+    "max_attempts": 3,
+    "model": "deepseek-chat"
+  },
+  "records": [
+    {
+      "id": "m01",
+      "question": "哪个会员等级的客户贡献的销售额最高？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 4.21,
+      "answer": "**结论：普通会员贡献的销售额最高。**\n\n- 普通会员总销售额为 2,223,906.76，占全部销售额的 53.2%，在三个等级中排名第一。\n- 银卡会员次之，总销售额 1,321,043.78，占比 31.6%；金卡会员最低，总销售额 635,560.67，占比 15.2%。\n- 普通会员的订单数（335 单）和客户数（136 人）也均为最多，但平均订单金额（约 6,638.53）低于银卡（约 7,298.58）和金卡（约 7,566.20），说明其销售额领先主要来自订单量和客户规模。"
+    },
+    {
+      "id": "m02",
+      "question": "金卡会员的平均每笔订单销售额是多少？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.39,
+      "answer": "金卡会员的平均每笔订单销售额为 **7566.20**。\n\n- 金卡会员共 84 笔订单，订单总销售额为 635560.67。\n- 在各会员等级中，金卡的平均每笔订单销售额最高，高于银卡（7298.58）和普通会员（6638.53）。"
+    },
+    {
+      "id": "m03",
+      "question": "客户数量最少的城市是哪个？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.84,
+      "answer": "客户数量最少的城市是**广州**，共有 21 位客户。\n\n- 各城市客户数中，广州（21）最少，其次是上海（23）、南京/武汉/重庆（各 24）。\n- 客户数最多的是杭州、深圳、西安（各 30）。"
+    },
+    {
+      "id": "m04",
+      "question": "哪个品牌的销售额最高？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 6.89,
+      "answer": "销售额最高的品牌是**云帆**，销售额 1,783,447.28，占总销售额的 42.66%。\n\n- 云帆以 86 笔订单、285 件销量位居第一，销售额明显领先。\n- 第二名星河销售额 945,755.18（占比 22.62%），约为云帆的一半。\n- 其余品牌依次为极光（17.63%）、蓝鲸（8.83%）、松风（4.98%）、简衣（2.86%）、鲜记（0.41%）。\n- 值得注意的是，简衣订单数最多（158 笔）、销量最高（461 件），但销售额占比仅 2.86%，说明其单价较低。"
+    },
+    {
+      "id": "m05",
+      "question": "销售额最高的产品名称是什么？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.3,
+      "answer": "- 销售额最高的产品是 **云帆笔记本 B2**，销售额为 **962,733.67**。\n- 排名第二的是云帆笔记本 B1（820,713.61），第三是极光手机 A3（737,054.43）。"
+    },
+    {
+      "id": "m06",
+      "question": "女性客户的订单量是多少？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.34,
+      "answer": "- 女性客户的订单量为 **289 单**。\n- SQL 查询与 pandas 交叉验证结果一致，均为 289。\n- 涉及女性客户 **133 位**。"
+    },
+    {
+      "id": "m07",
+      "question": "金卡会员的平均年龄是多少？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.31,
+      "answer": "金卡会员的平均年龄为 **40.41 岁**，共 39 名金卡会员。\n\n- 该结果由 `customers` 表中 `member_level = '金卡'` 的记录计算得出。\n- 作为对比，普通会员平均 38.23 岁（152 人），银卡会员平均 39.52 岁（69 人），金卡会员平均年龄在三类中最高。"
+    },
+    {
+      "id": "m08",
+      "question": "销售额最高的区域，其负责人是谁？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.0,
+      "answer": "销售额最高的区域是**华东**（总销售额 1,538,396.04，订单数 211），其负责人是**王海**（仓库城市：上海）。"
+    },
+    {
+      "id": "m09",
+      "question": "华东区域中，哪个品牌的销售额最高？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 4.37,
+      "answer": "华东区域销售额最高的品牌是**云帆**，销售额为 **620,567.09**（33 笔订单）。\n\n- 云帆以 620,567.09 的销售额位居第一，明显高于第二名极光（344,441.76）。\n- 其后依次为星河（300,146.27）、蓝鲸（168,778.26）、松风（57,503.01）、简衣（41,672.74）、鲜记（5,286.91）。"
+    },
+    {
+      "id": "m10",
+      "question": "哪个品类的平均成本最高？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 2.86,
+      "answer": "平均成本最高的品类是**电脑**，平均成本价为 **4286.91**。\n\n- 各品类平均成本价从高到低依次为：电脑 4286.91、手机 2769.92、家电 1193.74、服饰 186.23、食品 35.25。\n- 电脑品类共有 2 个产品，其平均成本价明显高于其他品类。"
+    }
+  ]
+}

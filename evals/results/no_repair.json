@@ -1,0 +1,291 @@
+{
+  "summary": {
+    "total": 25,
+    "execution_success_rate": 0.96,
+    "answer_accuracy": 0.96,
+    "first_attempt_success_rate": 0.96,
+    "repaired_count": 0,
+    "repair_success_rate": 0.0,
+    "avg_attempts": 1.0,
+    "avg_duration": 3.13,
+    "max_attempts": 1,
+    "model": "deepseek-chat"
+  },
+  "records": [
+    {
+      "id": "q01",
+      "question": "数据里一共有多少条订单记录？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.32,
+      "answer": "- 数据中共有 600 条订单记录。\n- 唯一订单数同样为 600，说明每条记录对应一个不同的订单，没有重复订单。"
+    },
+    {
+      "id": "q02",
+      "question": "哪个区域的销售额最高？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.61,
+      "answer": "- 销售额最高的区域是**华东**，销售额合计 **1,538,396.04 元**，占全部区域销售额的 **36.80%**。\n- 华东订单数为 211 单，平均订单金额 7,290.98 元。\n- 其后依次为华北（968,686.10 元，23.17%）、华南（746,580.31 元，17.86%）、华中（468,741.22 元，11.21%）、西南（458,107.54 元，10.96%）。"
+    },
+    {
+      "id": "q03",
+      "question": "销售额排名前三的产品类别是什么（按销售额从高到低）？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.44,
+      "answer": "销售额排名前三的产品类别（按销售额从高到低）为：\n\n1. **电脑**：1,783,447.28\n2. **手机**：1,682,809.61\n3. **家电**：577,479.40\n\n电脑与手机销售额接近，均明显高于第三名家电；服饰（119,723.19）和食品（17,051.73）位列其后。"
+    },
+    {
+      "id": "q04",
+      "question": "哪个渠道的订单量最多？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.08,
+      "answer": "- 订单量最多的渠道是 **App**，共 **257 单**。\n- 其余渠道依次为：小程序 151 单、网页 114 单、线下门店 78 单。"
+    },
+    {
+      "id": "q05",
+      "question": "退货率（is_refund 为 1 的订单占比）是多少？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.24,
+      "answer": "- 总订单数为 600 单，其中退货订单（is_refund=1）为 30 单。\n- 退货率为 5.0000%（30/600）。"
+    },
+    {
+      "id": "q06",
+      "question": "用户评价评分（rating）的平均分是多少？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.66,
+      "answer": "- 用户评价评分（rating）的平均分为 **2.9928**（约 2.99）。\n- 该平均值基于 552 条非空评分计算，另有 48 条评分缺失，已自动忽略。\n- 评分分布：1 分 109 条、2 分 97 条、3 分 127 条、4 分 127 条、5 分 92 条。"
+    },
+    {
+      "id": "q07",
+      "question": "平均每笔订单的销售额是多少？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.46,
+      "answer": "- 平均每笔订单销售额为 **6,967.52**（共 600 笔订单，总销售额 4,180,511.21）。\n- 订单销售额中位数为 **2,105.27**，明显低于平均值，说明销售额分布右偏，少数大额订单拉高了平均值。"
+    },
+    {
+      "id": "q08",
+      "question": "销售额最高的月份是哪个月？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 4.38,
+      "answer": "销售额最高的月份是 **2025年7月**，销售额为 **565,660.21**。\n\n- 该月销售额在全部12个月中排名第一，明显高于第二名2025年2月的453,015.68。\n- 最低月份为2025年8月（227,100.56），最高月约为最低月的2.5倍。"
+    },
+    {
+      "id": "q09",
+      "question": "手机品类的总销售额是多少？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 2.67,
+      "answer": "手机品类总销售额为 **1,682,809.61**。\n\n- 手机品类订单数：120 笔\n- 手机品类总销售额：1,682,809.61\n- 手机品类平均单笔销售额：14,023.41"
+    },
+    {
+      "id": "q10",
+      "question": "哪个区域的销售额最低？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.32,
+      "answer": "根据代码输出，结论如下：\n\n- 销售额最低的区域是**西南**，销售额合计为 **458,107.54**。\n- 西南区域订单数为 64 单，平均销售额约 7,157.93。\n- 各区域销售额升序排列为：西南 < 华中（468,741.22）< 华南 < 华北 < 华东（最高，1,538,396.04）。"
+    },
+    {
+      "id": "q11",
+      "question": "平均每笔订单购买多少件商品？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 2.9,
+      "answer": "根据代码输出，结论如下：\n\n- 平均每笔订单购买 **3.0333 件**商品（总商品件数 1820 ÷ 总订单数 600）。\n- 中位数为 **3.0 件**，与均值接近，说明订单件数分布较为均衡。\n- 订单件数集中在 1~5 件之间，其中购买 3 件的订单最多（136 笔），购买 1 件的最少（108 笔）。"
+    },
+    {
+      "id": "q12",
+      "question": "App 渠道的总销售额是多少？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 2.42,
+      "answer": "- App 渠道总销售额为 **1,659,757.59**。\n- App 渠道订单数为 **257** 笔。"
+    },
+    {
+      "id": "q13",
+      "question": "哪个区域的客单价（平均每笔订单的销售额）最高？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.9,
+      "answer": "- 客单价最高的区域是**华北**，平均客单价为 **7509.19 元**。\n- 排名第二的是华中（7440.34 元），第三是华东（7290.98 元），西南为 7157.93 元，华南最低（5613.39 元）。\n- 华北订单数为 129 笔，总销售额 968686.10 元。"
+    },
+    {
+      "id": "q14",
+      "question": "华东区域中，App 渠道的订单量是多少？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 2.61,
+      "answer": "华东区域 App 渠道的订单量为 **90 单**。\n\n- 该结果由筛选 `region == '华东'` 且 `channel == 'App'` 的记录数得出（`len(result)` 输出为 90）。\n- 明细涵盖服饰、手机、家电、食品、电脑等品类，订单日期分布在 2025 年全年。"
+    },
+    {
+      "id": "q15",
+      "question": "退货订单（is_refund=1）的销售额占总销售额的比例是多少？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.07,
+      "answer": "退货订单销售额占总销售额的比例为 **2.41%**。\n\n- 退货订单销售额：100,758.29，总销售额：4,180,511.21。\n- 退货订单共 30 笔，占总订单数（600 笔）的 5.00%，但金额占比明显更低，说明退货订单的平均金额较小。"
+    },
+    {
+      "id": "q16",
+      "question": "哪个产品类别的平均评分（rating，忽略缺失值）最高？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 2.74,
+      "answer": "- 平均评分最高的产品类别是**食品**，平均评分为 **3.1217**（基于 115 条有效评分）。\n- 其余类别依次为：家电 3.0962、服饰 3.0068、电脑 2.8961、手机 2.8091。\n- 计算时已忽略 rating 缺失值。"
+    },
+    {
+      "id": "q17",
+      "question": "2025 年下半年（7 月至 12 月）的总销售额是多少？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 2.82,
+      "answer": "2025 年下半年（7 月至 12 月）总销售额为 **2,036,187.97**，共 296 笔订单。\n\n- 各月销售额：7 月 565,660.21；8 月 227,100.56；9 月 290,000.80；10 月 332,795.39；11 月 272,960.77；12 月 347,670.24。\n- 7 月为下半年销售额最高的月份，8 月最低。"
+    },
+    {
+      "id": "q18",
+      "question": "销售额排名前三的客户 ID 是什么？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.14,
+      "answer": "销售额排名前三的客户 ID 为：**C0247、C0144、C0200**。\n\n- 第1名：C0247，销售额 80,651.46\n- 第2名：C0144，销售额 80,269.53\n- 第3名：C0200，销售额 76,429.33"
+    },
+    {
+      "id": "q19",
+      "question": "哪个渠道的客单价（平均每笔订单的销售额）最高？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.96,
+      "answer": "**结论：小程序渠道的客单价最高，为 7628.68 元。**\n\n- 各渠道客单价从高到低依次为：小程序 7628.68 元、线下门店 7596.87 元、网页 6809.36 元、App 6458.20 元。\n- 小程序与线下门店的客单价非常接近，仅相差约 32 元；App 的客单价最低。\n- 需要注意：App 的订单数最多（257 笔），总销售额也最高（约 165.98 万元），但客单价最低；小程序订单数为 151 笔，总销售额约 115.19 万元。"
+    },
+    {
+      "id": "q20",
+      "question": "在有评分的订单中，评分不低于 4 分的订单占比是多少？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 3.2,
+      "answer": "在有评分的订单中，评分不低于 4 分的订单占比为 **39.67%**。\n\n- 有评分的订单共 552 单，其中评分 ≥ 4 分的订单 219 单（4 分 127 单、5 分 92 单）。\n- 评分分布：1 分 109 单、2 分 97 单、3 分 127 单、4 分 127 单、5 分 92 单，低分（1~3 分）订单合计 333 单，占多数。"
+    },
+    {
+      "id": "q21",
+      "question": "订单的购买件数（quantity）与销售额（revenue）的相关系数是多少？",
+      "exec_ok": false,
+      "correct": false,
+      "attempts": 1,
+      "ok_first_try": false,
+      "repaired": false,
+      "duration": 2.48,
+      "answer": "分析失败：在 1 次尝试内未能得到可执行的结果。最后一次错误：ModuleNotFoundError: No module named 'scipy'\n出错位置：第 6 行: corr_spearman = df['quantity'].corr(df['revenue'], method='spearman')"
+    },
+    {
+      "id": "q22",
+      "question": "2025 年 1 月至 6 月（含）的总销售额是多少？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 2.82,
+      "answer": "- 2025 年 1 月至 6 月（含）总销售额为 **2,144,323.24**。\n- 该区间共包含 **304** 笔订单。"
+    },
+    {
+      "id": "q23",
+      "question": "线下门店渠道中，销售额最高的产品类别是什么？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 2.55,
+      "answer": "线下门店渠道中，销售额最高的产品类别是**手机**，销售额为 285,036.99。\n\n- 手机以 285,036.99 位居第一，明显高于第二名电脑（246,058.23）。\n- 其余类别依次为家电（46,291.59）、服饰（12,938.44）、食品（2,230.61），与手机差距较大。"
+    },
+    {
+      "id": "q24",
+      "question": "哪个产品类别的平均单价（unit_price 均值）最高？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 2.65,
+      "answer": "- 平均单价最高的产品类别是**电脑**，unit_price 均值为 **6230.69**。\n- 其余类别依次为：手机 4469.47、家电 1787.14、服饰 260.14、食品 45.52。"
+    },
+    {
+      "id": "q25",
+      "question": "华东区域中，销售额最高的产品类别是什么？",
+      "exec_ok": true,
+      "correct": true,
+      "attempts": 1,
+      "ok_first_try": true,
+      "repaired": false,
+      "duration": 2.82,
+      "answer": "华东区域销售额最高的产品类别是**手机**，销售额为 644,588.03。\n\n- 手机（644,588.03）略高于电脑（620,567.09），两者差距约 2.4 万元。\n- 家电（226,281.27）、服饰（41,672.74）、食品（5,286.91）依次排在后面，明显低于前两名。"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data-analysis-agent"
+version = "0.1.0"
+description = "自然语言驱动的数据分析 Agent：规划 -> 生成代码 -> 沙箱执行 -> 报错自修复 -> 结论"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=2.0",
+    "matplotlib>=3.9",
+    "duckdb>=1.1",
+    "openai>=1.50",
+    "openpyxl>=3.1",
+    "pyyaml>=6.0",
+    "streamlit>=1.40",
+]
+
+[project.scripts]
+data-agent = "data_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
