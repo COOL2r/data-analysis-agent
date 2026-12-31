@@ -2,126 +2,442 @@
   {
     "id": "q01",
     "question": "数据里一共有多少条订单记录？",
-    "expect": {"type": "number", "value": 600, "tol": 0}
+    "expect": {
+      "type": "number",
+      "value": 600,
+      "tol": 0
+    }
   },
   {
     "id": "q02",
     "question": "哪个区域的销售额最高？",
-    "expect": {"type": "contains", "value": "华东"}
+    "expect": {
+      "type": "contains",
+      "value": "华东"
+    }
   },
   {
     "id": "q03",
     "question": "销售额排名前三的产品类别是什么（按销售额从高到低）？",
-    "expect": {"type": "contains_all", "value": ["电脑", "手机", "家电"]}
+    "expect": {
+      "type": "contains_all",
+      "value": [
+        "电脑",
+        "手机",
+        "家电"
+      ]
+    }
   },
   {
     "id": "q04",
     "question": "哪个渠道的订单量最多？",
-    "expect": {"type": "contains", "value": "App"}
+    "expect": {
+      "type": "contains",
+      "value": "App"
+    }
   },
   {
     "id": "q05",
     "question": "退货率（is_refund 为 1 的订单占比）是多少？",
-    "expect": {"type": "regex", "value": "5(\\.0+)?\\s*%|0\\.05"}
+    "expect": {
+      "type": "regex",
+      "value": "5(\\.0+)?\\s*%|0\\.05"
+    }
   },
   {
     "id": "q06",
     "question": "用户评价评分（rating）的平均分是多少？",
-    "expect": {"type": "number", "value": 2.99, "tol": 0.02}
+    "expect": {
+      "type": "number",
+      "value": 2.99,
+      "tol": 0.02
+    }
   },
   {
     "id": "q07",
     "question": "平均每笔订单的销售额是多少？",
-    "expect": {"type": "number", "value": 6967.52, "tol": 1.0}
+    "expect": {
+      "type": "number",
+      "value": 6967.52,
+      "tol": 1.0
+    }
   },
   {
     "id": "q08",
     "question": "销售额最高的月份是哪个月？",
-    "expect": {"type": "contains", "value": ["2025-07", "7月"]}
+    "expect": {
+      "type": "contains",
+      "value": [
+        "2025-07",
+        "7月"
+      ]
+    }
   },
   {
     "id": "q09",
     "question": "手机品类的总销售额是多少？",
-    "expect": {"type": "number", "value": 1682809.61, "tol": 1.0}
+    "expect": {
+      "type": "number",
+      "value": 1682809.61,
+      "tol": 1.0
+    }
   },
   {
     "id": "q10",
     "question": "哪个区域的销售额最低？",
-    "expect": {"type": "contains", "value": "西南"}
+    "expect": {
+      "type": "contains",
+      "value": "西南"
+    }
   },
   {
     "id": "q11",
     "question": "平均每笔订单购买多少件商品？",
-    "expect": {"type": "number", "value": 3.03, "tol": 0.02}
+    "expect": {
+      "type": "number",
+      "value": 3.03,
+      "tol": 0.02
+    }
   },
   {
     "id": "q12",
     "question": "App 渠道的总销售额是多少？",
-    "expect": {"type": "number", "value": 1659757.59, "tol": 1.0}
+    "expect": {
+      "type": "number",
+      "value": 1659757.59,
+      "tol": 1.0
+    }
   },
   {
     "id": "q13",
     "question": "哪个区域的客单价（平均每笔订单的销售额）最高？",
-    "expect": {"type": "contains", "value": "华北"}
+    "expect": {
+      "type": "contains",
+      "value": "华北"
+    }
   },
   {
     "id": "q14",
     "question": "华东区域中，App 渠道的订单量是多少？",
-    "expect": {"type": "number", "value": 90, "tol": 0}
+    "expect": {
+      "type": "number",
+      "value": 90,
+      "tol": 0
+    }
   },
   {
     "id": "q15",
     "question": "退货订单（is_refund=1）的销售额占总销售额的比例是多少？",
-    "expect": {"type": "regex", "value": "2\\.41\\d*\\s*%|0\\.0241"}
+    "expect": {
+      "type": "regex",
+      "value": "2\\.41\\d*\\s*%|0\\.0241"
+    }
   },
   {
     "id": "q16",
     "question": "哪个产品类别的平均评分（rating，忽略缺失值）最高？",
-    "expect": {"type": "contains", "value": "食品"}
+    "expect": {
+      "type": "contains",
+      "value": "食品"
+    }
   },
   {
     "id": "q17",
     "question": "2025 年下半年（7 月至 12 月）的总销售额是多少？",
-    "expect": {"type": "number", "value": 2036187.97, "tol": 1.0}
+    "expect": {
+      "type": "number",
+      "value": 2036187.97,
+      "tol": 1.0
+    }
   },
   {
     "id": "q18",
     "question": "销售额排名前三的客户 ID 是什么？",
-    "expect": {"type": "contains_all", "value": ["C0247", "C0144", "C0200"]}
+    "expect": {
+      "type": "contains_all",
+      "value": [
+        "C0247",
+        "C0144",
+        "C0200"
+      ]
+    }
   },
   {
     "id": "q19",
     "question": "哪个渠道的客单价（平均每笔订单的销售额）最高？",
-    "expect": {"type": "contains", "value": "小程序"}
+    "expect": {
+      "type": "contains",
+      "value": "小程序"
+    }
   },
   {
     "id": "q20",
     "question": "在有评分的订单中，评分不低于 4 分的订单占比是多少？",
-    "expect": {"type": "regex", "value": "39\\.6\\d*\\s*%|0\\.39[67]"}
+    "expect": {
+      "type": "regex",
+      "value": "39\\.6\\d*\\s*%|0\\.39[67]"
+    }
   },
   {
     "id": "q21",
     "question": "订单的购买件数（quantity）与销售额（revenue）的相关系数是多少？",
-    "expect": {"type": "number", "value": 0.4038, "tol": 0.005}
+    "expect": {
+      "type": "number",
+      "value": 0.4038,
+      "tol": 0.005
+    }
   },
   {
     "id": "q22",
     "question": "2025 年 1 月至 6 月（含）的总销售额是多少？",
-    "expect": {"type": "number", "value": 2144323.24, "tol": 1.0}
+    "expect": {
+      "type": "number",
+      "value": 2144323.24,
+      "tol": 1.0
+    }
   },
   {
     "id": "q23",
     "question": "线下门店渠道中，销售额最高的产品类别是什么？",
-    "expect": {"type": "contains", "value": "手机"}
+    "expect": {
+      "type": "contains",
+      "value": "手机"
+    }
   },
   {
     "id": "q24",
     "question": "哪个产品类别的平均单价（unit_price 均值）最高？",
-    "expect": {"type": "contains", "value": "电脑"}
+    "expect": {
+      "type": "contains",
+      "value": "电脑"
+    }
   },
   {
     "id": "q25",
     "question": "华东区域中，销售额最高的产品类别是什么？",
-    "expect": {"type": "contains", "value": "手机"}
+    "expect": {
+      "type": "contains",
+      "value": "手机"
+    }
+  },
+  {
+    "id": "q26",
+    "question": "最早的订单日期是哪一天？",
+    "expect": {
+      "type": "regex",
+      "value": "2025[-/年]0?1[-/月]0?1日?"
+    }
+  },
+  {
+    "id": "q27",
+    "question": "最晚的订单日期是哪一天？",
+    "expect": {
+      "type": "regex",
+      "value": "2025[-/年]12[-/月]31日?"
+    }
+  },
+  {
+    "id": "q28",
+    "question": "有多少个不同的客户下过单？",
+    "expect": {
+      "type": "number",
+      "value": 230,
+      "tol": 0
+    }
+  },
+  {
+    "id": "q29",
+    "question": "所有订单的购买件数（quantity）总和是多少？",
+    "expect": {
+      "type": "number",
+      "value": 1820,
+      "tol": 0
+    }
+  },
+  {
+    "id": "q30",
+    "question": "销量（quantity 总和）最高的产品类别是哪个？",
+    "expect": {
+      "type": "contains",
+      "value": "服饰"
+    }
+  },
+  {
+    "id": "q31",
+    "question": "哪个渠道的平均每笔购买件数（quantity 均值）最高？",
+    "expect": {
+      "type": "contains",
+      "value": "小程序"
+    }
+  },
+  {
+    "id": "q32",
+    "question": "订单销售额（revenue）的中位数是多少？",
+    "expect": {
+      "type": "number",
+      "value": 2105.27,
+      "tol": 0.5
+    }
+  },
+  {
+    "id": "q33",
+    "question": "评分（rating）缺失的订单有多少条？",
+    "expect": {
+      "type": "number",
+      "value": 48,
+      "tol": 0
+    }
+  },
+  {
+    "id": "q34",
+    "question": "退货订单（is_refund=1）一共有多少条？",
+    "expect": {
+      "type": "number",
+      "value": 30,
+      "tol": 0
+    }
+  },
+  {
+    "id": "q35",
+    "question": "退货订单的平均销售额是多少？",
+    "expect": {
+      "type": "number",
+      "value": 3358.61,
+      "tol": 1.0
+    }
+  },
+  {
+    "id": "q36",
+    "question": "退货订单数量最多的区域是哪个？",
+    "expect": {
+      "type": "contains",
+      "value": "华东"
+    }
+  },
+  {
+    "id": "q37",
+    "question": "哪个渠道的退货率（is_refund 均值）最高？",
+    "expect": {
+      "type": "contains",
+      "value": "小程序"
+    }
+  },
+  {
+    "id": "q38",
+    "question": "手机品类的销售额占全部销售额的比例是多少？",
+    "expect": {
+      "type": "regex",
+      "value": "40\\.25\\d*\\s*%|0\\.4025"
+    }
+  },
+  {
+    "id": "q39",
+    "question": "线下门店渠道的订单量是多少？",
+    "expect": {
+      "type": "number",
+      "value": 78,
+      "tol": 0
+    }
+  },
+  {
+    "id": "q40",
+    "question": "2025 年 10 月的订单量是多少？",
+    "expect": {
+      "type": "number",
+      "value": 50,
+      "tol": 0
+    }
+  },
+  {
+    "id": "q41",
+    "question": "销售额最高的产品编码（product）是哪个？",
+    "expect": {
+      "type": "contains",
+      "value": "B2"
+    }
+  },
+  {
+    "id": "q42",
+    "question": "一共有多少种不同的产品被卖出？",
+    "expect": {
+      "type": "number",
+      "value": 14,
+      "tol": 0
+    }
+  },
+  {
+    "id": "q43",
+    "question": "订单量最多的是星期几（按订单日期统计）？",
+    "expect": {
+      "type": "contains",
+      "value": [
+        "星期三",
+        "周三",
+        "Wednesday"
+      ]
+    }
+  },
+  {
+    "id": "q44",
+    "question": "华东区域和华南区域的销售额合计是多少？",
+    "expect": {
+      "type": "number",
+      "value": 2284976.35,
+      "tol": 1.0
+    }
+  },
+  {
+    "id": "q45",
+    "question": "销售额最高的 10 笔订单中，华北区域有几笔？",
+    "expect": {
+      "type": "number",
+      "value": 4,
+      "tol": 0
+    }
+  },
+  {
+    "id": "q46",
+    "question": "订单量最少的区域是哪个？",
+    "expect": {
+      "type": "contains",
+      "value": "华中"
+    }
+  },
+  {
+    "id": "q47",
+    "question": "哪个区域的平均评分（rating 均值）最高？",
+    "expect": {
+      "type": "contains",
+      "value": "华东"
+    }
+  },
+  {
+    "id": "q48",
+    "question": "订单量最少的月份是哪个月？",
+    "expect": {
+      "type": "contains",
+      "value": [
+        "2025-06",
+        "6月"
+      ]
+    }
+  },
+  {
+    "id": "q49",
+    "question": "2025 年第四季度（10 月至 12 月）的总销售额是多少？",
+    "expect": {
+      "type": "number",
+      "value": 953426.4,
+      "tol": 1.0
+    }
+  },
+  {
+    "id": "q50",
+    "question": "销售额超过 10000 元的订单有多少笔？",
+    "expect": {
+      "type": "number",
+      "value": 160,
+      "tol": 0
+    }
   }
 ]

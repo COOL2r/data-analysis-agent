@@ -1,0 +1,42 @@
+[
+  {
+    "id": "i01",
+    "question": "数据里一共有多少条订单记录？",
+    "expect": {"type": "number", "value": 600, "tol": 0}
+  },
+  {
+    "id": "i02",
+    "question": "哪个区域的销售额最高？",
+    "expect": {"type": "contains", "value": "华东"}
+  },
+  {
+    "id": "i03",
+    "question": "哪个渠道的订单量最多？",
+    "expect": {"type": "contains", "value": "App"}
+  },
+  {
+    "id": "i04",
+    "question": "用户评价评分（rating）的平均分是多少？",
+    "expect": {"type": "number", "value": 2.99, "tol": 0.02}
+  },
+  {
+    "id": "i05",
+    "question": "销售额最高的月份是哪个月？",
+    "expect": {"type": "contains", "value": ["2025-07", "7月"]}
+  },
+  {
+    "id": "i06",
+    "question": "App 渠道的总销售额是多少？",
+    "expect": {"type": "number", "value": 1659757.59, "tol": 1.0}
+  },
+  {
+    "id": "i07",
+    "question": "2025 年下半年（7 月至 12 月）的总销售额是多少？",
+    "expect": {"type": "number", "value": 2036187.97, "tol": 1.0}
+  },
+  {
+    "id": "i08",
+    "question": "华东区域中，销售额最高的产品类别是什么？",
+    "expect": {"type": "contains", "value": "手机"}
+  }
+]

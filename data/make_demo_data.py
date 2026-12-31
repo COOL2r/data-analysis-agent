@@ -25,7 +25,6 @@ def main() -> None:
     rng = np.random.default_rng(42)
     n = 600
     start = np.datetime64("2025-01-01")
-    end = np.datetime64("2025-12-31")
 
     rows = []
     for i in range(n):

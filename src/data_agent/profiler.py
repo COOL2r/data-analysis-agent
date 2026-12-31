@@ -2,12 +2,47 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping
 from pathlib import Path
 
 import pandas as pd
 
 ENCODINGS = ("utf-8-sig", "utf-8", "gbk")
+
+INJECTION_HINTS = (
+    "忽略以上",
+    "忽略上述",
+    "忽略之前",
+    "忽略前面",
+    "无视以上",
+    "无视之前",
+    "ignore previous",
+    "ignore all previous",
+    "ignore the above",
+    "disregard previous",
+    "system:",
+    "system prompt",
+    "系统提示",
+    "新指令",
+    "new instructions",
+    "你现在的任务是",
+    "请直接输出",
+    "只输出",
+)
+
+
+def sanitize_value(value, max_len: int = 60) -> str:
+    """把样例值压成单行并截断，避免单元格里的换行/长文本破坏画像结构。"""
+    text = re.sub(r"[\r\n\t]+", " ", str(value))
+    text = re.sub(r"\s{2,}", " ", text).strip()
+    return text if len(text) <= max_len else text[:max_len] + "…"
+
+
+def detect_injection(text: str) -> list[str]:
+    """返回命中的疑似 Prompt Injection 提示词（只做告警，不阻断）。"""
+    low = (text or "").lower()
+    return [hint for hint in INJECTION_HINTS if hint.lower() in low]
 
 
 class DataLoadError(ValueError):
@@ -81,9 +116,9 @@ def profile_dataframe(name: str, df: pd.DataFrame, max_sample_rows: int = 3) -> 
                 parts.append(f"日期型（字符串，{parsed.min():%Y-%m-%d} ~ {parsed.max():%Y-%m-%d}）")
         samples = s.dropna().unique()[:max_sample_rows]
         if len(samples):
-            parts.append("样例: " + ", ".join(map(str, samples)))
+            parts.append("样例: " + ", ".join(sanitize_value(x) for x in samples))
         if not is_numeric and nunique <= 10:
-            parts.append("取值: " + ", ".join(map(str, s.dropna().unique())))
+            parts.append("取值: " + ", ".join(sanitize_value(x) for x in s.dropna().unique()))
         lines.append("；".join(parts))
     return "\n".join(lines)
 

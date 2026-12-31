@@ -11,6 +11,7 @@ from data_agent.agent import AgentResult, DataAnalysisAgent
 from data_agent.config import PROJECT_ROOT, load_config
 from data_agent.llm import LLMClient, LLMError
 from data_agent.profiler import DataLoadError
+from data_agent.session import ChatSession, ConversationState
 
 DATA_DIR = PROJECT_ROOT / "data"
 DEMO_FILES = ["orders.csv", "customers.csv", "products.csv", "regions.csv"]
@@ -88,6 +89,8 @@ def main() -> None:
 
     if "runs" not in st.session_state:
         st.session_state.runs = []
+    if "chat_state" not in st.session_state:
+        st.session_state.chat_state = ConversationState()
 
     config = get_config()
     with st.sidebar:
@@ -102,6 +105,11 @@ def main() -> None:
         st.write(f"模型：`{config.llm.model}`")
         st.write(f"最大尝试次数：{config.agent.max_attempts}")
         st.write(f"执行超时：{config.agent.timeout_seconds:g}s")
+        st.write(f"多轮压缩阈值：{config.agent.max_history_chars} 字 / {config.agent.max_history_turns} 轮")
+        if st.button("新对话"):
+            st.session_state.chat_state = ConversationState()
+            st.session_state.runs = []
+            st.rerun()
         st.divider()
         show_steps = st.toggle("显示执行过程（调试模式）", value=False, key="show_steps")
 
@@ -122,7 +130,8 @@ def main() -> None:
                 try:
                     run_dir = PROJECT_ROOT / "runs" / time.strftime("ui_%Y%m%d_%H%M%S")
                     agent = DataAnalysisAgent(LLMClient(config.llm), config.agent)
-                    result = agent.run(question, files, run_dir=run_dir)
+                    session = ChatSession(agent, state=st.session_state.chat_state)
+                    result = session.ask(question, files, run_dir=run_dir)
                 except LLMError as exc:
                     st.error(str(exc))
                     result = None
@@ -138,6 +147,12 @@ def main() -> None:
             if result is not None:
                 st.session_state.runs.insert(0, result)
 
+    chat_state = st.session_state.chat_state
+    if chat_state.turns:
+        st.caption(
+            f"多轮会话：共 {len(chat_state.turns)} 轮，已压缩 {chat_state.compressions} 次"
+            f"（摘要覆盖前 {chat_state.compressed_count} 轮；原始问题：{chat_state.original_question[:40]}）"
+        )
     for result in st.session_state.runs:
         render_result(result, show_steps)
 

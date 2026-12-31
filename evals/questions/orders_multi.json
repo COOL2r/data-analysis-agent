@@ -2,51 +2,165 @@
   {
     "id": "m01",
     "question": "哪个会员等级的客户贡献的销售额最高？",
-    "expect": {"type": "contains", "value": "普通"}
+    "expect": {
+      "type": "contains",
+      "value": "普通"
+    }
   },
   {
     "id": "m02",
     "question": "金卡会员的平均每笔订单销售额是多少？",
-    "expect": {"type": "number", "value": 7566.2, "tol": 1.0}
+    "expect": {
+      "type": "number",
+      "value": 7566.2,
+      "tol": 1.0
+    }
   },
   {
     "id": "m03",
     "question": "客户数量最少的城市是哪个？",
-    "expect": {"type": "contains", "value": "广州"}
+    "expect": {
+      "type": "contains",
+      "value": "广州"
+    }
   },
   {
     "id": "m04",
     "question": "哪个品牌的销售额最高？",
-    "expect": {"type": "contains", "value": "云帆"}
+    "expect": {
+      "type": "contains",
+      "value": "云帆"
+    }
   },
   {
     "id": "m05",
     "question": "销售额最高的产品名称是什么？",
-    "expect": {"type": "contains", "value": "云帆笔记本B2"}
+    "expect": {
+      "type": "contains",
+      "value": "云帆笔记本B2"
+    }
   },
   {
     "id": "m06",
     "question": "女性客户的订单量是多少？",
-    "expect": {"type": "number", "value": 289, "tol": 0}
+    "expect": {
+      "type": "number",
+      "value": 289,
+      "tol": 0
+    }
   },
   {
     "id": "m07",
     "question": "金卡会员的平均年龄是多少？",
-    "expect": {"type": "number", "value": 40.41, "tol": 0.05}
+    "expect": {
+      "type": "number",
+      "value": 40.41,
+      "tol": 0.05
+    }
   },
   {
     "id": "m08",
     "question": "销售额最高的区域，其负责人是谁？",
-    "expect": {"type": "contains", "value": "王海"}
+    "expect": {
+      "type": "contains",
+      "value": "王海"
+    }
   },
   {
     "id": "m09",
     "question": "华东区域中，哪个品牌的销售额最高？",
-    "expect": {"type": "contains", "value": "云帆"}
+    "expect": {
+      "type": "contains",
+      "value": "云帆"
+    }
   },
   {
     "id": "m10",
     "question": "哪个品类的平均成本最高？",
-    "expect": {"type": "contains", "value": "电脑"}
+    "expect": {
+      "type": "contains",
+      "value": "电脑"
+    }
+  },
+  {
+    "id": "m11",
+    "question": "哪个城市的客户贡献的销售额最高？",
+    "expect": {
+      "type": "contains",
+      "value": "北京"
+    }
+  },
+  {
+    "id": "m12",
+    "question": "哪个城市的平均每笔订单销售额最高？",
+    "expect": {
+      "type": "contains",
+      "value": "武汉"
+    }
+  },
+  {
+    "id": "m13",
+    "question": "哪个城市的订单量最少？",
+    "expect": {
+      "type": "contains",
+      "value": "重庆"
+    }
+  },
+  {
+    "id": "m14",
+    "question": "哪个城市的女性客户数量最多？",
+    "expect": {
+      "type": "contains",
+      "value": "深圳"
+    }
+  },
+  {
+    "id": "m15",
+    "question": "哪个城市的客户平均年龄最大？",
+    "expect": {
+      "type": "contains",
+      "value": "成都"
+    }
+  },
+  {
+    "id": "m16",
+    "question": "金卡会员的客户数量是多少？",
+    "expect": {
+      "type": "number",
+      "value": 39,
+      "tol": 0
+    }
+  },
+  {
+    "id": "m17",
+    "question": "哪个品牌的订单量最多？",
+    "expect": {
+      "type": "contains",
+      "value": "简衣"
+    }
+  },
+  {
+    "id": "m18",
+    "question": "哪个品牌的平均单价（unit_price 均值）最高？",
+    "expect": {
+      "type": "contains",
+      "value": "云帆"
+    }
+  },
+  {
+    "id": "m19",
+    "question": "按（销售额 − 成本）/ 销售额 计算（成本 = cost_price × quantity），哪个产品类别的毛利率最高？",
+    "expect": {
+      "type": "contains",
+      "value": "手机"
+    }
+  },
+  {
+    "id": "m20",
+    "question": "销售额最低的区域，其负责人是谁？",
+    "expect": {
+      "type": "contains",
+      "value": "赵磊"
+    }
   }
 ]

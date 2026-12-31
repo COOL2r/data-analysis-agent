@@ -24,6 +24,12 @@ def build_parser() -> argparse.ArgumentParser:
     ask.add_argument("--run-dir", default=None, help="运行目录（保存 trace.json 与 figures/）")
     ask.add_argument("--max-attempts", type=int, default=None, help="最大尝试次数（覆盖配置）")
     ask.add_argument("--json", action="store_true", help="输出完整 JSON 结果")
+    ask.add_argument(
+        "--session",
+        "-s",
+        default=None,
+        help="会话 ID：同一 ID 连续提问即多轮对话（状态保存在 runs/sessions/<id>.json）",
+    )
 
     prof = sub.add_parser("profile", help="打印数据概况")
     prof.add_argument("--data", "-d", nargs="+", required=True)
@@ -72,8 +78,23 @@ def main(argv: list[str] | None = None) -> int:
         else PROJECT_ROOT / "runs" / time.strftime("%Y%m%d_%H%M%S")
     )
     files = {Path(p).stem: Path(p) for p in args.data}
+    session = None
     try:
-        result = agent.run(args.question, files, run_dir=run_dir)
+        if args.session:
+            from .session import ChatSession, ConversationState, sanitize_session_id
+
+            session_id = sanitize_session_id(args.session)
+            state_path = PROJECT_ROOT / "runs" / "sessions" / f"{session_id}.json"
+            state = (
+                ConversationState.load(state_path)
+                if state_path.exists()
+                else ConversationState(session_id=session_id)
+            )
+            session = ChatSession(agent, state=state, session_id=session_id)
+            result = session.ask(args.question, files, run_dir=run_dir)
+            session.state.save(state_path)
+        else:
+            result = agent.run(args.question, files, run_dir=run_dir)
     except (LLMError, ValueError, OSError) as exc:
         print(f"[错误] {exc}", file=sys.stderr)
         return 2
@@ -94,6 +115,12 @@ def main(argv: list[str] | None = None) -> int:
         for fig in result.figures:
             print(f"  - {fig}")
     print(f"\nTrace：{run_dir / 'trace.json'}")
+    if session is not None:
+        state = session.state
+        print(
+            f"会话：{state.session_id}（第 {len(state.turns)} 轮，"
+            f"已压缩 {state.compressions} 次，摘要覆盖前 {state.compressed_count} 轮）"
+        )
     return 0 if result.success else 1
 
 

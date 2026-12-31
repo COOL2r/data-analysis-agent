@@ -1,12 +1,31 @@
+# LLM 接入（OpenAI 兼容接口；默认 DeepSeek）
 llm:
   base_url: https://api.deepseek.com
   model: deepseek-chat
   temperature: 0.0
   timeout: 60
   max_retries: 2
+  # 成本估算用（USD / 1M tokens），不同供应商按实际价格调整
+  pricing:
+    input_per_1m: 0.27
+    output_per_1m: 1.10
 
 agent:
+  mode: code_block       # code_block（CodeAct，默认）| tool_call（Function Calling）
   max_attempts: 3        # 最大尝试次数（含首次），失败后把报错喂回模型自修复
   timeout_seconds: 30    # 单次代码执行超时
   max_output_chars: 4000 # 代码输出截断长度
   max_sample_rows: 3     # 数据画像中每列展示的样例值数量
+  # 多轮会话：历史超过 max_history_chars 字符或未压缩轮次超过 max_history_turns 时压缩旧轮次
+  max_history_chars: 3000
+  max_history_turns: 6
+  keep_recent_turns: 2
+  llm_summary_enabled: false  # true 时用 LLM 合并旧摘要（消耗额外 token），失败回退规则摘要
+
+# FastAPI 服务化（python -m data_agent.server 或 uvicorn data_agent.server:app）
+server:
+  host: 127.0.0.1
+  port: 8000
+  rate_limit_per_minute: 30
+  max_concurrency: 4
+  request_timeout_seconds: 180
